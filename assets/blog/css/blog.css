@@ -5,6 +5,16 @@
    localStorage "theme" key), so switching modes carries across the whole site.
    ========================================================================== */
 
+/* Arial scaled to the metrics of Source Sans 3, so text does not re-wrap when the web font arrives. */
+@font-face {
+  font-family: "Source Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 93.8%;
+  ascent-override: 109.2%;
+  descent-override: 42.6%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg: #fbfaf8;
   --text: #1c1b1a;
@@ -37,7 +47,7 @@
   --ent-ink: #1c1b1a;
 
   --measure: 760px;
-  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: "Source Sans 3", "Source Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
 }
@@ -135,7 +145,8 @@ body.blog {
 
 .blog a:focus-visible,
 .blog button:focus-visible,
-.blog summary:focus-visible {
+.blog summary:focus-visible,
+.blog pre:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 3px;
@@ -1124,3 +1135,13 @@ ol.references li:target { background: var(--tint); border-radius: 4px; }
 
 /* Keep the "Schematic" tag clear of the figure content */
 .fig-frame:has(> .schematic-tag) { padding-top: 38px; }
+
+/* Text tables whose first column may wrap (project pages) */
+table.results.wrap-first tr > :first-child { white-space: normal; }
+table.results.wrap-first tbody th { font-weight: 600; }
+table.results.wrap-first th code { white-space: nowrap; font-size: 0.82em; }
+table.results.wrap-first small { font-size: 14px; color: var(--text-muted); }
+@media (max-width: 640px) {
+  table.results.wrap-first { font-size: 14px; }
+  table.results.wrap-first th, table.results.wrap-first td { padding-right: 10px; }
+}

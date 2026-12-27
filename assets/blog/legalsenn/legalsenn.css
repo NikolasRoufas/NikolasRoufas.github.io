@@ -1,0 +1,15 @@
+/* Styles used only by /blog/legalsenn/. Colours come from blog.css, so both themes follow. */
+.ls-figure{padding:clamp(14px,3vw,26px);border:1px solid var(--border);border-radius:8px;background:var(--panel);font-family:var(--font-sans);font-variant-numeric:tabular-nums}
+.ls-equation{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.ls-equation small,.ls-equation strong{display:block} .ls-equation small{font-size:14px;color:var(--text-soft)}
+.ls-equation i{font-style:normal;color:var(--text-muted)} .ls-equation strong{font-size:clamp(17px,2.4vw,25px)}
+.ls-equation div:last-child,.ls-highlight strong{color:var(--accent)}
+.ls-sum{border-block:1px solid var(--border);padding:.75rem 0;margin-top:1rem;font-size:17px}
+.ls-chart>div{display:grid;grid-template-columns:6.7em 1fr 3.6em;gap:.5em;align-items:center;margin:.45em 0;font-size:clamp(13px,3.8vw,17px)}.ls-chart b{text-align:right}
+.ls-track,.ls-document{background:var(--rule);height:16px;display:block;overflow:hidden;border-radius:3px}
+.ls-track i,.ls-document span{display:block;height:100%;background:var(--accent)}.ls-chart>div:nth-child(2) i{background:var(--text-muted)}.ls-chart>div:nth-child(3) i{background:var(--accent-soft)}
+.ls-switch:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.ls-switch button{font:600 15px var(--font-sans);cursor:pointer;padding:9px 16px;color:var(--text);background:var(--panel);border-radius:4px;border:1px solid var(--border)}.ls-switch button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}.ls-switch button:focus-visible{outline:3px solid var(--s1);outline-offset:3px}
+.ls-document{height:30px}.ls-window .ls-highlight{font-size:17px;margin:0 0 .45rem}.ls-highlight strong{font-size:30px;display:inline-block;margin-right:6px}#ls-caption{font-size:16px;margin:.8rem 0}
+.ls-wrap{margin:1.55em 0;overflow:auto}.ls-wrap .ls-results th,.ls-wrap .ls-results td,.ls-wrap .ls-results tr>:first-child{white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:clamp(13px,3vw,16px);padding:10px 6px}.ls-results tbody th{font-weight:500;text-align:left}.ls-wrap .ls-results caption{text-align:left;line-height:1.5;margin-bottom:10px}.ls-results{table-layout:fixed}.ls-results thead th:first-child{width:33%}
+@media(max-width:550px){.ls-equation{display:grid;grid-template-columns:1fr 1.3em 1fr;gap:8px}.ls-equation i:nth-child(4){grid-column:1/-1;line-height:.7}.ls-wrap .ls-results thead th{hyphens:auto;text-transform:none;letter-spacing:normal}.ls-wrap .ls-results td{font-variant-numeric:tabular-nums}.ls-sum{font-size:15px}}
+@media print{.ls-switch:not([hidden]),.copy-btn,.theme-toggle{display:none}.ls-figure,table{break-inside:avoid}}

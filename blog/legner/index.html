@@ -39,9 +39,6 @@
 <meta name="twitter:image" content="https://nikolaosroufas.me/assets/blog/legner/legner-og.png">
 <meta name="twitter:image:alt" content="The LegNER training and evaluation pipeline.">
 
-<meta name="citation_title" content="LegNER: a domain-adapted transformer for legal named entity recognition and text anonymization">
-<meta name="citation_doi" content="10.3389/frai.2025.1638971">
-
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,38 +64,110 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "@id": "https://nikolaosroufas.me/blog/legner/#post",
-  "mainEntityOfPage": "https://nikolaosroufas.me/blog/legner/",
-  "headline": "Can Transformers Reliably Anonymize Legal Documents?",
-  "description": "What we learned building LegNER, a domain-adapted BERT model for legal named entity recognition and anonymization, and why a 99% F1 score does not by itself make redaction reliable.",
-  "image": "https://nikolaosroufas.me/assets/blog/legner/legner-og.png",
-  "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
-  "inLanguage": "en",
-  "wordCount": 3548,
-  "keywords": ["Legal NLP", "Named Entity Recognition", "Text Anonymization", "Domain Adaptation", "BERT"],
-  "author": {
-    "@type": "Person",
-    "@id": "https://nikolaosroufas.me/#person",
-    "name": "Nikolaos Roufas",
-    "url": "https://nikolaosroufas.me/"
-  },
-  "publisher": { "@id": "https://nikolaosroufas.me/#person" },
-  "isPartOf": { "@type": "Blog", "@id": "https://nikolaosroufas.me/blog/#blog", "name": "Research notes", "url": "https://nikolaosroufas.me/blog/" },
-  "isBasedOn": {
-    "@type": "ScholarlyArticle",
-    "headline": "LegNER: a domain-adapted transformer for legal named entity recognition and text anonymization",
-    "sameAs": "https://doi.org/10.3389/frai.2025.1638971",
-    "datePublished": "2025-11-06",
-    "isPartOf": { "@type": "PublicationVolume", "volumeNumber": "8", "isPartOf": { "@type": "Periodical", "name": "Frontiers in Artificial Intelligence" } },
-    "author": [
-      { "@type": "Person", "name": "Ioannis Karamitsos" },
-      { "@type": "Person", "name": "Nikolaos Roufas", "@id": "https://nikolaosroufas.me/#person" },
-      { "@type": "Person", "name": "Khalil Al-Hussaeni" },
-      { "@type": "Person", "name": "Andreas Kanavos" }
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://nikolaosroufas.me/blog/legner/#post",
+      "mainEntityOfPage": "https://nikolaosroufas.me/blog/legner/",
+      "headline": "Can Transformers Reliably Anonymize Legal Documents?",
+      "description": "What we learned building LegNER, a domain-adapted BERT model for legal named entity recognition and anonymization, and why a 99% F1 score does not by itself make redaction reliable.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://nikolaosroufas.me/assets/blog/legner/legner-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-11-05",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "wordCount": 3548,
+      "keywords": [
+        "Legal NLP",
+        "Named Entity Recognition",
+        "Text Anonymization",
+        "Domain Adaptation",
+        "BERT"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikolaosroufas.me/#person",
+        "name": "Nikolaos Roufas",
+        "url": "https://nikolaosroufas.me/"
+      },
+      "publisher": {
+        "@id": "https://nikolaosroufas.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://nikolaosroufas.me/blog/#blog",
+        "name": "Research notes",
+        "url": "https://nikolaosroufas.me/blog/"
+      },
+      "isBasedOn": {
+        "@type": "ScholarlyArticle",
+        "@id": "https://nikolaosroufas.me/#pub-legner",
+        "headline": "LegNER: a domain-adapted transformer for legal named entity recognition and text anonymization",
+        "url": "https://doi.org/10.3389/frai.2025.1638971",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.3389/frai.2025.1638971"
+        },
+        "datePublished": "2025-11-06",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "8",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Frontiers in Artificial Intelligence"
+          }
+        },
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Ioannis Karamitsos"
+          },
+          {
+            "@type": "Person",
+            "name": "Nikolaos Roufas",
+            "@id": "https://nikolaosroufas.me/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Khalil Al-Hussaeni"
+          },
+          {
+            "@type": "Person",
+            "name": "Andreas Kanavos"
+          }
+        ]
+      },
+      "url": "https://nikolaosroufas.me/blog/legner/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikolaosroufas.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://nikolaosroufas.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can Transformers Reliably Anonymize Legal Documents?",
+          "item": "https://nikolaosroufas.me/blog/legner/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -114,17 +183,17 @@
       <a href="/#experience">Experience</a>
       <a href="/NikolaosRoufas_CV.pdf">CV</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Dark mode</button>
+    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
   </nav>
 </header>
 
 <main id="main">
-<article itemscope itemtype="https://schema.org/BlogPosting">
+<article>
 
   <div class="post-title">
     <div class="col">
-      <p class="post-kicker"><a href="/blog/">Research notes</a> &middot; Legal NLP</p>
-      <h1 itemprop="headline">Can Transformers Reliably Anonymize Legal Documents?</h1>
+      <nav aria-label="Breadcrumb"><p class="post-kicker"><a href="/">Home</a> &rsaquo; <a href="/blog/">Research notes</a> &middot; Legal NLP</p></nav>
+      <h1>Can Transformers Reliably Anonymize Legal Documents?</h1>
       <p class="post-dek">What we learned building LegNER, a legal-domain BERT model for named entity recognition &mdash; and why a 99% F1 score is where the anonymization question starts, not where it ends.</p>
     </div>
   </div>
@@ -133,7 +202,7 @@
     <div class="col byline-grid">
       <div>
         <h2>Written by</h2>
-        <p class="who" itemprop="author">Nikolaos Roufas</p>
+        <p class="who"><a href="/">Nikolaos Roufas</a></p>
         <p>Ionian University</p>
       </div>
       <div>
@@ -143,13 +212,13 @@
       </div>
       <div>
         <h2>Published</h2>
-        <p><time datetime="2026-11-05" itemprop="datePublished">November 5, 2026</time></p>
+        <p><time datetime="2026-11-05">November 5, 2026</time></p>
         <p>15 min read</p>
       </div>
     </div>
   </div>
 
-  <div class="col post-body" itemprop="articleBody">
+  <div class="col post-body">
 
     <section class="tldr" aria-label="TL;DR">
       <span class="tldr-label">TL;DR</span>
@@ -317,7 +386,7 @@
 
     <p>Annotations are stored as character-offset spans rather than word labels. This matters later, when the text is cut into subword tokens whose boundaries rarely match word boundaries:</p>
 
-<pre><code>{ <span class="tok-key">"text"</span>: <span class="tok-str">"On March 15, 2023, Judge Alice Thompson ruled in favor of the European Commission in case C-123/20 concerning GDPR compliance in Berlin."</span>,
+<pre tabindex="0"><code>{ <span class="tok-key">"text"</span>: <span class="tok-str">"On March 15, 2023, Judge Alice Thompson ruled in favor of the European Commission in case C-123/20 concerning GDPR compliance in Berlin."</span>,
   <span class="tok-key">"entities"</span>: [
     { <span class="tok-key">"type"</span>: <span class="tok-str">"DATE"</span>,           <span class="tok-key">"text"</span>: <span class="tok-str">"March 15, 2023"</span> },
     { <span class="tok-key">"type"</span>: <span class="tok-str">"PERSON"</span>,         <span class="tok-key">"text"</span>: <span class="tok-str">"Alice Thompson"</span> },
@@ -960,7 +1029,7 @@
       <h2>Cite the paper</h2>
       <div class="bibtex">
         <button class="copy-btn" type="button" data-copy="#bibtex-legner">Copy</button>
-<pre id="bibtex-legner">@article{karamitsos2025legner,
+<pre tabindex="0" id="bibtex-legner">@article{karamitsos2025legner,
   title   = {{LegNER}: A Domain-Adapted Transformer for Legal Named
              Entity Recognition and Text Anonymization},
   author  = {Karamitsos, Ioannis and Roufas, Nikolaos and
@@ -987,6 +1056,9 @@
         <li id="ref-10">I. Pil&aacute;n, P. Lison, L. &Oslash;vrelid, A. Papadopoulou, D. S&aacute;nchez, M. Batet. The Text Anonymization Benchmark (TAB): A Dedicated Corpus and Evaluation Framework for Text Anonymization. <i>Computational Linguistics</i> 48(4), 2022. <a href="https://aclanthology.org/2022.cl-4.19/">ACL Anthology</a></li>
         <li id="ref-11">Regulation (EU) 2016/679 (General Data Protection Regulation), Art. 4(5) and Recital 26. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">EUR-Lex</a></li>
       </ol>
+
+      <h2>Related reading</h2>
+      <p>Another case where a good score is only part of the answer: <a href="/blog/legalsenn/">Can LegalSENN Explain a First Amendment Prediction?</a> tests whether a legal classifier&rsquo;s own explanation points to the text that mattered. <a href="/projects/lextrust/">LexTrust</a> tests whether such classifiers react to legal content or only to vocabulary.</p>
 
       <nav class="post-nav" aria-label="Post navigation">
         <a href="/blog/">&larr; All research notes</a>

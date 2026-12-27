@@ -39,9 +39,6 @@
 <meta name="twitter:image" content="https://nikolaosroufas.me/assets/blog/deeper-layers/deeper-layers-og.png">
 <meta name="twitter:image:alt" content="LID across BERT layers.">
 
-<meta name="citation_title" content="Do Deeper Layers Explain Better? An LID-Based Study of Transformer Explainability">
-<meta name="citation_doi" content="10.1109/BigData66926.2025.11402387">
-
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,34 +64,110 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "@id": "https://nikolaosroufas.me/blog/deeper-layers/#post",
-  "mainEntityOfPage": "https://nikolaosroufas.me/blog/deeper-layers/",
-  "headline": "Do Deeper Transformer Layers Actually Explain Better?",
-  "description": "Measuring local intrinsic dimensionality across BERT's layers: the reproducible result, the open question about explanations, and why representational complexity is not explanation quality.",
-  "image": "https://nikolaosroufas.me/assets/blog/deeper-layers/deeper-layers-og.png",
-  "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
-  "inLanguage": "en",
-  "wordCount": 2117,
-  "keywords": ["Explainable AI", "Local Intrinsic Dimensionality", "BERT", "SHAP", "Representation analysis"],
-  "author": { "@type": "Person", "@id": "https://nikolaosroufas.me/#person", "name": "Nikolaos Roufas", "url": "https://nikolaosroufas.me/" },
-  "publisher": { "@id": "https://nikolaosroufas.me/#person" },
-  "isPartOf": { "@type": "Blog", "@id": "https://nikolaosroufas.me/blog/#blog", "name": "Research notes", "url": "https://nikolaosroufas.me/blog/" },
-  "isBasedOn": {
-    "@type": "ScholarlyArticle",
-    "headline": "Do Deeper Layers Explain Better? An LID-Based Study of Transformer Explainability",
-    "sameAs": "https://doi.org/10.1109/BigData66926.2025.11402387",
-    "datePublished": "2025-12-08",
-    "isPartOf": { "@type": "CreativeWork", "name": "2025 IEEE International Conference on Big Data (BigData)" },
-    "author": [
-      { "@type": "Person", "name": "Nikolaos Roufas", "@id": "https://nikolaosroufas.me/#person" },
-      { "@type": "Person", "name": "Athanasios Kanavos" },
-      { "@type": "Person", "name": "Ioannis Karamitsos" },
-      { "@type": "Person", "name": "Khalil Al-Hussaeni" },
-      { "@type": "Person", "name": "Manolis Maragoudakis" }
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://nikolaosroufas.me/blog/deeper-layers/#post",
+      "mainEntityOfPage": "https://nikolaosroufas.me/blog/deeper-layers/",
+      "headline": "Do Deeper Transformer Layers Actually Explain Better?",
+      "description": "Measuring local intrinsic dimensionality across BERT's layers: the reproducible result, the open question about explanations, and why representational complexity is not explanation quality.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://nikolaosroufas.me/assets/blog/deeper-layers/deeper-layers-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-11-05",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "wordCount": 2117,
+      "keywords": [
+        "Explainable AI",
+        "Local Intrinsic Dimensionality",
+        "BERT",
+        "SHAP",
+        "Representation analysis"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikolaosroufas.me/#person",
+        "name": "Nikolaos Roufas",
+        "url": "https://nikolaosroufas.me/"
+      },
+      "publisher": {
+        "@id": "https://nikolaosroufas.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://nikolaosroufas.me/blog/#blog",
+        "name": "Research notes",
+        "url": "https://nikolaosroufas.me/blog/"
+      },
+      "isBasedOn": {
+        "@type": "ScholarlyArticle",
+        "@id": "https://nikolaosroufas.me/#pub-bigdata",
+        "headline": "Do Deeper Layers Explain Better? An LID-Based Study of Transformer Explainability",
+        "url": "https://doi.org/10.1109/BigData66926.2025.11402387",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.1109/BigData66926.2025.11402387"
+        },
+        "datePublished": "2025-12-08",
+        "isPartOf": {
+          "@type": "CreativeWork",
+          "name": "2025 IEEE International Conference on Big Data (BigData)"
+        },
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Nikolaos Roufas",
+            "@id": "https://nikolaosroufas.me/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Athanasios Kanavos"
+          },
+          {
+            "@type": "Person",
+            "name": "Ioannis Karamitsos"
+          },
+          {
+            "@type": "Person",
+            "name": "Khalil Al-Hussaeni"
+          },
+          {
+            "@type": "Person",
+            "name": "Manolis Maragoudakis"
+          }
+        ]
+      },
+      "url": "https://nikolaosroufas.me/blog/deeper-layers/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikolaosroufas.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://nikolaosroufas.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Do Deeper Transformer Layers Actually Explain Better?",
+          "item": "https://nikolaosroufas.me/blog/deeper-layers/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -110,17 +183,17 @@
       <a href="/#experience">Experience</a>
       <a href="/NikolaosRoufas_CV.pdf">CV</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Dark mode</button>
+    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
   </nav>
 </header>
 
 <main id="main">
-<article itemscope itemtype="https://schema.org/BlogPosting">
+<article>
 
   <div class="post-title">
     <div class="col">
-      <p class="post-kicker"><a href="/blog/">Research notes</a> &middot; Explainable AI</p>
-      <h1 itemprop="headline">Do Deeper Transformer Layers Actually Explain Better?</h1>
+      <nav aria-label="Breadcrumb"><p class="post-kicker"><a href="/">Home</a> &rsaquo; <a href="/blog/">Research notes</a> &middot; Explainable AI</p></nav>
+      <h1>Do Deeper Transformer Layers Actually Explain Better?</h1>
       <p class="post-dek">We measured how the geometry of BERT&rsquo;s representations changes with depth. That part reproduces. Whether it tells us anything about explanations is a different question, and the honest answer is that we have not shown it yet.</p>
     </div>
   </div>
@@ -129,7 +202,7 @@
     <div class="col byline-grid">
       <div>
         <h2>Written by</h2>
-        <p class="who" itemprop="author">Nikolaos Roufas</p>
+        <p class="who"><a href="/">Nikolaos Roufas</a></p>
         <p>Ionian University</p>
       </div>
       <div>
@@ -139,13 +212,13 @@
       </div>
       <div>
         <h2>Published</h2>
-        <p><time datetime="2026-11-05" itemprop="datePublished">November 5, 2026</time></p>
+        <p><time datetime="2026-11-05">November 5, 2026</time></p>
         <p>9 min read</p>
       </div>
     </div>
   </div>
 
-  <div class="col post-body" itemprop="articleBody">
+  <div class="col post-body">
 
     <section class="tldr" aria-label="TL;DR">
       <span class="tldr-label">TL;DR</span>
@@ -628,11 +701,14 @@
           <li><a href="https://ieeexplore.ieee.org/document/11402387">IEEE Xplore</a></li>
           <li><a href="https://doi.org/10.1109/BigData66926.2025.11402387">DOI: 10.1109/BigData66926.2025.11402387</a></li>
           <li><a href="https://github.com/NikolasRoufas/Deeper-Layers-Explain-Better">Code (GitHub)</a></li>
+          <li><a href="https://huggingface.co/datasets/kanekiii/deeper-layers-lid-bert">LID data</a></li>
+          <li><a href="https://huggingface.co/spaces/kanekiii/deeper-layers-lid">Interactive explorer</a></li>
         </ul>
       </div>
 
       <h2>Code and reproducibility</h2>
       <p>The <a href="https://github.com/NikolasRoufas/Deeper-Layers-Explain-Better">repository</a> (MIT licence) reproduces the layer-wise LID values in Figure 2 of this post (Fig. 1 and the LID column of Table I in the paper). Its README lists what it does not reproduce: the per-layer SHAP scores, the LID&ndash;SHAP correlation, the \(k\)-sensitivity check and the rank-correlation diagnostics. It also documents the fallback and placeholder behaviour of the attribution step.</p>
+      <p>The same LID values are available as a <a href="https://huggingface.co/datasets/kanekiii/deeper-layers-lid-bert">dataset</a> and in an <a href="https://huggingface.co/spaces/kanekiii/deeper-layers-lid">interactive explorer</a>. Both cover only the LID results that the code reproduces, not the SHAP correlation.</p>
 
       <h2>Credits</h2>
       <p>The paper is joint work with Athanasios Kanavos (University of the Aegean), Ioannis Karamitsos (Rochester Institute of Technology, Dubai), Khalil Al-Hussaeni (Rochester Institute of Technology, Dubai) and Manolis Maragoudakis (Ionian University). This post is my own account. The reproducibility analysis in Question 2 and the discussion of confounding are mine.</p>
@@ -640,7 +716,7 @@
       <h2>Cite the paper</h2>
       <div class="bibtex">
         <button class="copy-btn" type="button" data-copy="#bibtex-lid">Copy</button>
-<pre id="bibtex-lid">@inproceedings{roufas2025deeper,
+<pre tabindex="0" id="bibtex-lid">@inproceedings{roufas2025deeper,
   title     = {Do Deeper Layers Explain Better? An {LID}-Based Study
                of Transformer Explainability},
   author    = {Roufas, Nikolaos and Kanavos, Athanasios and
@@ -666,6 +742,9 @@
         <li id="ref-9">L. Valeriani, D. Doimo, F. Cuturello, A. Laio, A. Ansuini, A. Cazzaniga. The Geometry of Hidden Representations of Large Transformer Models. <i>NeurIPS</i>, 2023. <a href="https://arxiv.org/abs/2302.00294">arXiv</a></li>
         <li id="ref-10">J. Devlin, M.-W. Chang, K. Lee, K. Toutanova. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. <i>NAACL-HLT</i>, 2019. <a href="https://aclanthology.org/N19-1423/">ACL Anthology</a></li>
       </ol>
+
+      <h2>Related reading</h2>
+      <p>Question 2 asks what makes an explanation good. <a href="/blog/legalsenn/">Can LegalSENN Explain a First Amendment Prediction?</a> puts that to the test by deleting the text an explanation selects and measuring how much the prediction changes.</p>
 
       <nav class="post-nav" aria-label="Post navigation">
         <a href="/blog/">&larr; All research notes</a>

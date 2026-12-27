@@ -403,3 +403,35 @@ main p { margin: 0 0 14px; max-width: 66ch; }
     gap: 6px 20px;
   }
 }
+
+/* Greek form of the name, under the h1 */
+.name-el { margin: 0 0 8px; font-size: 15px; color: var(--text-soft); }
+.link-id { font-size: 12.5px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+
+/* Quiet pointer line under the bio */
+.latest { font-size: 15px; color: var(--text-soft); }
+.latest a { color: var(--accent); }
+
+/* One plain-language sentence per paper, and the links that belong to it */
+.pub-note { margin: 6px 0 0; font-size: 15px; line-height: 1.55; }
+.pub-links { margin: 6px 0 0; font-size: 14px; color: var(--text-soft); }
+.pub-links a, .exp-meta a, .minor-desc a, .minor-org a { color: var(--accent); }
+.pub:target { scroll-margin-top: 16px; }
+.edu:has(+ .certs) { border-bottom: none; }
+.certs { margin-top: 14px; }
+.certs ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.certs li { margin-bottom: 6px; }
+.section-lead { font-size: 15px; color: var(--text-soft); }
+
+.more > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 4px 0;
+}
+.more > summary:hover { color: var(--accent); }
+.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.more dl { margin: 10px 0 0; font-size: 14px; }
+.more dt { font-weight: 600; }
+.more dd { margin: 0 0 8px; color: var(--text-soft); }

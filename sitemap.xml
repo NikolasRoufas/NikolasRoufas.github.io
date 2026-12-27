@@ -2,22 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nikolaosroufas.me/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://nikolaosroufas.me/blog/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://nikolaosroufas.me/blog/legalsenn/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://nikolaosroufas.me/blog/legner/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://nikolaosroufas.me/blog/deeper-layers/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://nikolaosroufas.me/blog/performer-protein/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://nikolaosroufas.me/projects/lextrust/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

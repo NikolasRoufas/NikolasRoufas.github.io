@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">How much of a Supreme Court opinion the model could read</title>
+  <desc id="d">The full bar is 1,040 units wide and stands for a whole opinion. The coloured part is 71.76 units, 6.90% of it: the median share visible to a 512-token model.</desc>
+  <rect width="1200" height="630" fill="#fbfaf8"/>
+  <text x="80" y="150" font-size="54" font-family="Georgia, serif" fill="#1c1b1a">Can LegalSENN explain</text>
+  <text x="80" y="216" font-size="54" font-family="Georgia, serif" fill="#1c1b1a">a First Amendment prediction?</text>
+  <rect x="80" y="318" width="1040" height="84" fill="#e4e0da"/>
+  <rect x="80" y="318" width="71.76" height="84" fill="#6e3b3b"/>
+  <text x="80" y="456" font-size="34" font-weight="700" fill="#6e3b3b">6.90% visible</text>
+  <text x="1120" y="456" font-size="28" text-anchor="end" fill="#4a4643">the rest of the opinion</text>
+  <text x="80" y="500" font-size="24" fill="#4a4643">Median share of an opinion that fits in 512 tokens, LexGLUE-SCOTUS</text>
+  <text x="80" y="570" font-size="24" fill="#6b6560">Nikolaos Roufas · Research notes</text>
+</svg>

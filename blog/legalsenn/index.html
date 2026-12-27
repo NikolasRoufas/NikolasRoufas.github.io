@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+
+<title>Can LegalSENN Explain a First Amendment Prediction? | Nikolaos Roufas</title>
+<meta name="description" content="LegalSENN shows how 16 numbers add up to a legal prediction. We tested whether they also reveal which sentences in a Supreme Court opinion mattered.">
+<meta name="author" content="Nikolaos Roufas">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nikolaosroufas.me/blog/legalsenn/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nikolaos Roufas">
+<meta property="og:title" content="Can LegalSENN Explain a First Amendment Prediction?">
+<meta property="og:description" content="LegalSENN shows how 16 numbers add up to a legal prediction. We tested whether they also reveal which sentences in a Supreme Court opinion mattered.">
+<meta property="og:url" content="https://nikolaosroufas.me/blog/legalsenn/">
+<meta property="og:image" content="https://nikolaosroufas.me/assets/blog/legalsenn/legalsenn-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bar standing for a full Supreme Court opinion. Only the first 6.90% is coloured: the median share a 512-token model can read.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-27T00:00:00+00:00">
+<meta property="article:author" content="https://nikolaosroufas.me/">
+<meta property="article:section" content="Research">
+<meta property="article:tag" content="Explainable AI">
+<meta property="article:tag" content="Legal NLP">
+<meta property="article:tag" content="LegalSENN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can LegalSENN Explain a First Amendment Prediction?">
+<meta name="twitter:description" content="LegalSENN shows how 16 numbers add up to a legal prediction. We tested whether they also reveal which sentences in a Supreme Court opinion mattered.">
+<meta name="twitter:image" content="https://nikolaosroufas.me/assets/blog/legalsenn/legalsenn-og.png">
+<meta name="twitter:image:alt" content="A bar standing for a full Supreme Court opinion. Only the first 6.90% is coloured: the median share a 512-token model can read.">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&amp;display=swap&amp;text=Nikolaos%20Roufas">
+<link rel="stylesheet" href="/assets/css/wordmark.css">
+<link rel="stylesheet" href="/assets/blog/css/blog.css">
+<link rel="stylesheet" href="/assets/blog/legalsenn/legalsenn.css">
+<script defer src="/assets/blog/js/blog.js"></script>
+<script defer src="/assets/blog/legalsenn/legalsenn.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://nikolaosroufas.me/blog/legalsenn/#post",
+      "url": "https://nikolaosroufas.me/blog/legalsenn/",
+      "mainEntityOfPage": "https://nikolaosroufas.me/blog/legalsenn/",
+      "headline": "Can LegalSENN Explain a First Amendment Prediction?",
+      "description": "LegalSENN shows how 16 numbers add up to a legal prediction. We tested whether they also reveal which sentences in a Supreme Court opinion mattered.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikolaosroufas.me/#person",
+        "name": "Nikolaos Roufas",
+        "url": "https://nikolaosroufas.me/"
+      },
+      "publisher": {
+        "@id": "https://nikolaosroufas.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://nikolaosroufas.me/blog/#blog",
+        "name": "Research notes",
+        "url": "https://nikolaosroufas.me/blog/"
+      },
+      "wordCount": 1358,
+      "inLanguage": "en",
+      "isBasedOn": {
+        "@type": "ScholarlyArticle",
+        "@id": "https://nikolaosroufas.me/#pub-legalsenn",
+        "headline": "A transformer architecture inspired by self-explaining neural networks for legal document classification",
+        "datePublished": "2026-12-08",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Discover Artificial Intelligence"
+        },
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Nikolaos Roufas",
+            "@id": "https://nikolaosroufas.me/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Matteo Marinacci"
+          },
+          {
+            "@type": "Person",
+            "name": "Andreas Kanavos"
+          },
+          {
+            "@type": "Person",
+            "name": "Massimo Mecella"
+          }
+        ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.1007/s44163-026-02932-3"
+        },
+        "url": "https://doi.org/10.1007/s44163-026-02932-3"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://nikolaosroufas.me/assets/blog/legalsenn/legalsenn-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": [
+        "Explainable AI",
+        "Self-explaining neural networks",
+        "Legal NLP",
+        "Faithfulness",
+        "LexGLUE-SCOTUS"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikolaosroufas.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://nikolaosroufas.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can LegalSENN Explain a First Amendment Prediction?",
+          "item": "https://nikolaosroufas.me/blog/legalsenn/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <nav class="site-nav" aria-label="Site">
+    <a class="wordmark" href="/"><span class="wm-first">Nikolaos</span> <span class="wm-last">Roufas</span></a>
+    <div class="nav-links">
+      <a href="/#publications">Publications</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/#experience">Experience</a>
+      <a href="/NikolaosRoufas_CV.pdf">CV</a>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  </nav>
+</header>
+
+<main id="main">
+<article>
+<div class="post-title"><div class="col"><nav aria-label="Breadcrumb"><p class="post-kicker"><a href="/">Home</a> › <a href="/blog/">Research notes</a> · Explainable AI</p></nav><h1>Can LegalSENN Explain a First Amendment Prediction?</h1><p class="post-dek">In a fictional dispute over leaflets, one hidden variable made the largest contribution to the model’s score. What did it learn?</p></div></div>
+<div class="post-byline"><div class="col byline-grid">
+<div><h2>Written by</h2><p class="who"><a href="/">Nikolaos Roufas</a></p><p>Ionian University</p></div>
+<div><h2>Based on</h2><p><a href="https://doi.org/10.1007/s44163-026-02932-3">Roufas, Marinacci, Kanavos &amp; Mecella</a></p><p><i>Discover Artificial Intelligence</i>, 2026</p></div>
+<div><h2>Published</h2><p><time datetime="2026-12-27">December 27, 2026</time></p><p>6 min read</p></div>
+</div></div>
+<div class="col post-body"><section class="tldr" aria-label="Main finding">
+<span class="tldr-label">In brief</span>
+<p>LegalSENN lets us account for every term in a class score. When we asked which sentences mattered to that prediction, two methods applied after training did better on our tests. The model that read more of each opinion earned the highest classification score.</p>
+</section>
+<p>A city bans people from handing out leaflets on public sidewalks near government buildings. An advocacy group hands out pamphlets criticising the city council, gets cited and challenges the ordinance. Which area of law does the case concern?</p>
+<p>Try the second synthetic example in our <a href="https://huggingface.co/spaces/kanekiii/legalsenn-explainer">LegalSENN explainer</a>. In the browser run shown here, the model picked <strong>First Amendment</strong> with a probability of 0.867. Switch to <strong>Table</strong> and look at the first row. The largest individual contribution came from a variable called <em>concept 5</em>.</p>
+<p>What would it take to call that variable “freedom of speech”?</p>
+<p>That question gets at the distinction I wanted to understand during my Erasmus+ exchange at Sapienza University of Rome. I led the development of LegalSENN in the PSSM Lab at DIAG under the supervision of Massimo Mecella. Together with Matteo Marinacci and Andreas Kanavos, we investigated how much a model can tell us about its own predictions. Our <a href="https://doi.org/10.1007/s44163-026-02932-3">paper in <i>Discover Artificial Intelligence</i></a> grew out of that work.</p>
+
+<h2 id="score">How much did concept 5 contribute?</h2>
+<p>We started with Legal-BERT, a language model trained on legal text. For each opinion, our model produces two lists of 16 numbers. The first records how strongly each learned dimension activates. The second gives it a weight that depends on the input. We multiply the two numbers for each dimension and then apply the weight for the class we want to inspect.</p>
+<p>For the leaflet example, the activation of concept 5 was negative. The class weight was negative too. Multiplying those two negative numbers by the positive relevance score raised the First Amendment logit.</p>
+
+<figure class="ls-figure" id="example">
+<div class="ls-equation" role="group" aria-label="Calculation for concept 5">
+<div><small>Activation</small><strong>−2.2664</strong></div><i>×</i>
+<div><small>Relevance</small><strong>3.2874</strong></div><i>×</i>
+<div><small>Class weight</small><strong>−0.2372</strong></div><i>≈</i>
+<div><small>Effect</small><strong>+1.7671</strong></div>
+</div>
+<div class="ls-sum">16 effects <b>6.410</b> &nbsp; + &nbsp; bias <b>−0.101</b> &nbsp; = &nbsp; logit <b>6.309</b></div>
+<figcaption><b>One prediction, two levels of detail.</b> Concept 5 contributes one of 16 terms. The total includes all of them plus the bias. Displayed values are rounded. This is a synthetic illustration from the 8-bit browser model, separate from the paper’s test results.</figcaption>
+</figure>
+
+<p>The logit is a score before conversion to a probability. To get 0.867, the model compares the First Amendment score with the scores for the other 12 issue areas. A contribution of 1.7671 therefore does not mean a fixed change in probability.</p>
+<p>We can verify the sum exactly inside the model. Naming the variable requires different evidence. Perhaps concept 5 responds to speech restrictions. Perhaps it responds to the way the example describes a lawsuit. Both explanations fit the arithmetic. We gave the model issue labels during training, but nobody told it what concept 5 should mean.</p>
+
+<h2 id="masking">What happens if we switch six dimensions off?</h2>
+<p>For each of the 1,400 test opinions, we ranked the 16 dimensions by the absolute size of their effect on the predicted class. We then set six contributions to zero before the final classifier and checked whether the winning class changed.</p>
+<figure class="ls-figure">
+<div class="ls-chart" role="group" aria-label="Mean share of test predictions that changed after masking six latent dimensions">
+<div><span>Six largest</span><span class="ls-track"><i style="width:95.7%"></i></span><b>95.7%</b></div>
+<div><span>Six random</span><span class="ls-track"><i style="width:23.1%"></i></span><b>23.1%</b></div>
+<div><span>Six smallest</span><span class="ls-track"><i style="width:2.2%"></i></span><b>2.2%</b></div>
+</div>
+<figcaption><b>How often the prediction changed.</b> Each bar spans a scale from 0 to 100%. Means across five seeds, with 100 random draws per document for the middle row. <a href="https://doi.org/10.1007/s44163-026-02932-3">Paper, Table 11</a>.</figcaption>
+</figure>
+<p>At first glance, 95.7% looks like compelling evidence for the explanation. Look again at what we removed. We left every sentence intact and changed the numbers entering the final layer. That affects the scores of competing classes too. The experiment tells us how much the decision depends on those coordinates. A reader still needs to know which parts of the opinion to inspect.</p>
+
+<h2 id="text">Which sentences would you show a reader?</h2>
+<p>Imagine highlighting a few sentences in the leaflet case. If we delete the highlighted text, how much confidence does the model lose in its original prediction? If we keep only those sentences, how much confidence survives? These are two common tests of a rationale, called <em>comprehensiveness</em> and <em>sufficiency</em>.</p>
+<p>There is a subtle problem with the first test. Suppose a model reads the first page of a long opinion. If I delete a paragraph and let the next page slide into view, I have changed two things at once. I have taken evidence away and given the model fresh text. We fixed the original input window before removing anything.</p>
+<p>On 200 test opinions, each method could select 5%, 10%, 20% or 30% of the visible tokens. We compared it with random selections of the same size, always tracking the class originally predicted. The figures below show the advantage over those controls, measured in probability units. Higher is better in both columns.</p>
+<div class="ls-wrap">
+<table class="results ls-results">
+<caption>Three ways of choosing text for the same trained LegalSENN model. Means over five seeds, averaged over cases and budgets. Selected rows from Table 10.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col" class="num">Excess comprehensiveness</th><th scope="col" class="num">Sufficiency advantage</th></tr></thead>
+<tbody><tr><th scope="row">Concept-effect occlusion</th><td class="num">0.1004</td><td class="num">0.1693</td></tr>
+<tr><th scope="row">LIME</th><td class="num">0.1441</td><td class="num">0.2545</td></tr>
+<tr><th scope="row">KernelSHAP</th><td class="num">0.1324</td><td class="num">0.2639</td></tr></tbody>
+</table>
+</div>
+<p>Our concept-based method ranked text by how much hiding it changed internal effects. It beat random selection. LIME and KernelSHAP, which probe how the model responds to different combinations of text, both did better on these two measures. We also compared models with and without the relevance network. We found no clear benefit from adding it for input-level faithfulness.</p>
+<p>Even a high score on these tests would leave a legal question open. A passage can influence the model for reasons a lawyer would consider irrelevant.</p>
+
+<h2 id="coverage">Most of the opinion was out of view</h2>
+<p>The fictional example fits comfortably into the model’s input. Most opinions in our dataset were much longer. Across the 7,800 opinions in the <a href="https://huggingface.co/datasets/coastalcph/lex_glue">SCOTUS task of LexGLUE</a>, the median length was 7,396 tokens. In all, 94.88% of the opinions exceeded 512 tokens.</p>
+<figure class="ls-figure ls-window" id="window">
+<div class="ls-switch" hidden><button type="button" aria-pressed="false" data-length="256">256 tokens</button><button type="button" aria-pressed="true" data-length="512">512 tokens</button></div>
+<div aria-live="polite" aria-atomic="true">
+<p class="ls-highlight"><strong id="ls-percent">6.90%</strong> median share of the opinion visible</p>
+<div class="ls-document" aria-hidden="true"><span id="ls-fill" style="width:6.90%"></span></div>
+<p id="ls-caption">510 document tokens fit after reserving two positions. Legal-BERT scored 0.6192 and LegalSENN scored 0.6025.</p>
+</div>
+<figcaption><b>How much could the model read?</b> The coloured segment shows the median fraction retained across the dataset. At 256 tokens it was 3.43%, at 512 it was 6.90%. Scores are mean test macro-F1 over five seeds. The measurements come from Section 5.5 and Table 6.</figcaption>
+</figure>
+<p>The task was to assign each opinion to one of 13 issue areas. We used 5,000 opinions for training, 1,400 for validation and 1,400 for testing, in chronological order. Macro-F1 gives each of the 13 issue areas equal weight, so a rare category such as Privacy counts as much as Criminal Procedure.</p>
+<div class="ls-wrap">
+<table class="results ls-results"><caption>Test macro-F1, mean ± sample standard deviation over five seeds. Tables 6 and 8.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col" class="num">256 tokens</th><th scope="col" class="num">512 tokens</th></tr></thead>
+<tbody><tr><th scope="row">Legal-BERT</th><td class="num">0.5730 ± 0.0141</td><td class="num">0.6192 ± 0.0197</td></tr>
+<tr><th scope="row">Concept layer only</th><td class="num">—</td><td class="num">0.6196 ± 0.0107</td></tr>
+<tr><th scope="row">LegalSENN</th><td class="num">0.5763 ± 0.0128</td><td class="num">0.6025 ± 0.0121</td></tr></tbody></table>
+</div>
+<p>For both models evaluated at the two lengths, doubling the window improved macro-F1 in every seed. At 512 tokens, the differences among the three models were statistically inconclusive. For LegalSENN minus Legal-BERT, the mean difference was −0.0167, with a 95% confidence interval from −0.0425 to +0.0090. We could establish neither an improvement nor equivalence.</p>
+<p>Hierarchical Legal-BERT read up to 64 chunks of 128 tokens and achieved <strong>0.6722 ± 0.0133</strong>, the highest mean in the study. It also changed how the model combined information, so we cannot attribute that whole gain to length alone. The simpler comparison between 256 and 512 tokens is why I would check document coverage early in the next experiment.</p>
+<h2 id="meaning">Back to concept 5</h2>
+<p>To find out what concept 5 responds to, I would start by writing two more versions of the leaflet example. In one, I would keep the restriction on speech and change the wording. In the other, I would keep the city, the sidewalk and the government building, but replace the leaflet ban with a parking restriction. Would concept 5 follow the speech issue across those changes?</p>
+<p>That is a proposed test. The browser run gives us a number to investigate, and the paper gives us a reason to be careful about the name we attach to it. For now, the most accurate label in the table is still <em>concept 5</em>.</p>
+
+<div class="endmatter" id="paper">
+<h2>The paper</h2>
+<div class="paper-card"><p class="paper-title"><a href="https://doi.org/10.1007/s44163-026-02932-3">A transformer architecture inspired by self-explaining neural networks for legal document classification</a></p>
+<p class="paper-authors">Nikolaos Roufas, Matteo Marinacci, Andreas Kanavos, Massimo Mecella</p><p class="paper-venue"><i>Discover Artificial Intelligence</i> 6, article 2083 (2026)</p>
+<ul class="paper-links"><li><a href="https://doi.org/10.1007/s44163-026-02932-3">Paper and DOI</a></li><li><a href="https://github.com/NikolasRoufas/LegalSENN">Code</a></li><li><a href="https://huggingface.co/kanekiii/legalsenn-scotus">Model</a></li><li><a href="https://huggingface.co/spaces/kanekiii/legalsenn-explainer">Interactive demo</a></li></ul></div>
+<h2>Reproducing the example</h2>
+<p>Choose the municipal ordinance example in the explainer, select Classify, then Table. The demo downloads about 194 MB on first use and runs an 8-bit copy of the seed 13 checkpoint in your browser. The values above are rounded and can vary with runtime or model updates. Use the <a href="https://github.com/NikolasRoufas/LegalSENN/blob/main/docs/EXPERIMENTAL_PROTOCOL.md">experimental protocol</a> for the five-seed study.</p>
+<h2>Related work</h2>
+<p>For a separate project on testing sensitivity to changes in legal text, see <a href="https://huggingface.co/datasets/kanekiii/lextrust">LexTrust</a> and its <a href="https://huggingface.co/spaces/kanekiii/lextrust-explorer">explorer</a>. This preliminary benchmark uses automatically constructed examples. The study above used LexGLUE-SCOTUS.</p>
+<p>Also in this series: <a href="/blog/deeper-layers/">Do Deeper Transformer Layers Actually Explain Better?</a> and <a href="/blog/legner/">Can Transformers Reliably Anonymize Legal Documents?</a></p>
+<h2>Cite the paper</h2>
+<div class="bibtex"><button class="copy-btn" type="button" data-copy="#bibtex-legalsenn">Copy</button>
+<pre tabindex="0" id="bibtex-legalsenn">@article{Roufas,
+  author = {Roufas, Nikolaos and Marinacci, Matteo and
+            Kanavos, Andreas and Mecella, Massimo},
+  title = {A transformer architecture inspired by self-explaining neural networks for legal document classification},
+  journal = {Discover Artificial Intelligence},
+  volume = {6},
+  pages = {2083},
+  year = {2026},
+  doi = {10.1007/s44163-026-02932-3},
+  url = {https://doi.org/10.1007/s44163-026-02932-3}
+}</pre></div>
+<nav class="post-nav" aria-label="Post navigation"><a href="/blog/">← All research notes</a><a href="/#pub-legalsenn">Publication list →</a></nav></div>
+</div></article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Nikolaos Roufas &middot; <a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://github.com/NikolasRoufas/NikolasRoufas.github.io">Source</a></p>
+</footer>
+</body>
+</html>

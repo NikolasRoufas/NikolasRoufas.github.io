@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+
+<title>LexTrust: Testing Legal Text Classifiers | Nikolaos Roufas</title>
+<meta name="description" content="LexTrust makes small, controlled edits to U.S. Supreme Court opinions to test whether a legal classifier follows the law or just the vocabulary. Preliminary release.">
+<meta name="author" content="Nikolaos Roufas">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nikolaosroufas.me/projects/lextrust/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nikolaos Roufas">
+<meta property="og:title" content="LexTrust: matched-control tests for legal text classifiers">
+<meta property="og:description" content="LexTrust makes small, controlled edits to U.S. Supreme Court opinions to test whether a legal classifier follows the law or just the vocabulary. Preliminary release.">
+<meta property="og:url" content="https://nikolaosroufas.me/projects/lextrust/">
+<meta property="og:image" content="https://nikolaosroufas.me/assets/projects/lextrust-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three versions of one inserted sentence that differ only in four words.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LexTrust: matched-control tests for legal text classifiers">
+<meta name="twitter:description" content="LexTrust makes small, controlled edits to U.S. Supreme Court opinions to test whether a legal classifier follows the law or just the vocabulary. Preliminary release.">
+<meta name="twitter:image" content="https://nikolaosroufas.me/assets/projects/lextrust-og.png">
+<meta name="twitter:image:alt" content="Three versions of one inserted sentence that differ only in four words.">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&amp;display=swap&amp;text=Nikolaos%20Roufas">
+<link rel="stylesheet" href="/assets/css/wordmark.css">
+<link rel="stylesheet" href="/assets/blog/css/blog.css">
+<script defer src="/assets/blog/js/blog.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nikolaosroufas.me/projects/lextrust/#webpage",
+      "url": "https://nikolaosroufas.me/projects/lextrust/",
+      "name": "LexTrust: matched-control tests for legal text classifiers",
+      "description": "LexTrust makes small, controlled edits to U.S. Supreme Court opinions to test whether a legal classifier follows the law or just the vocabulary. Preliminary release.",
+      "isPartOf": {
+        "@id": "https://nikolaosroufas.me/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nikolaosroufas.me/projects/lextrust/#dataset"
+      },
+      "author": {
+        "@id": "https://nikolaosroufas.me/#person"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://nikolaosroufas.me/projects/lextrust/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://nikolaosroufas.me/projects/lextrust/#dataset",
+      "name": "LexTrust",
+      "alternateName": "LexTrust: A Diagnostic Benchmark for Robustness, Faithfulness and Explainability in Legal Language Understanding",
+      "description": "LexTrust extends the U.S. Supreme Court issue-area task of LexGLUE with rule-generated edits and matched controls, automatically extracted (silver) evidence spans, caption-only abstention inputs and a temporal view of the test split. It covers 7,800 opinions, with challenge items built from 500 test and 150 validation cases. No item has been verified by a human annotator.",
+      "url": "https://nikolaosroufas.me/projects/lextrust/",
+      "sameAs": "https://huggingface.co/datasets/kanekiii/lextrust",
+      "identifier": "https://doi.org/10.57967/hf/12468",
+      "version": "0.1.1",
+      "datePublished": "2026-12-15",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://nikolaosroufas.me/#person",
+        "name": "Nikolaos Roufas",
+        "url": "https://nikolaosroufas.me/"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "keywords": [
+        "legal NLP",
+        "robustness",
+        "faithfulness",
+        "explainability",
+        "calibration",
+        "U.S. Supreme Court"
+      ],
+      "isBasedOn": {
+        "@type": "Dataset",
+        "name": "LexGLUE",
+        "description": "LexGLUE is a benchmark dataset for legal language understanding in English. LexTrust uses its U.S. Supreme Court (SCOTUS) issue-area task.",
+        "url": "https://huggingface.co/datasets/coastalcph/lex_glue",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": [
+          {
+            "@type": "Person",
+            "name": "Ilias Chalkidis"
+          },
+          {
+            "@type": "Person",
+            "name": "Abhik Jana"
+          },
+          {
+            "@type": "Person",
+            "name": "Dirk Hartung"
+          },
+          {
+            "@type": "Person",
+            "name": "Michael Bommarito"
+          },
+          {
+            "@type": "Person",
+            "name": "Ion Androutsopoulos"
+          },
+          {
+            "@type": "Person",
+            "name": "Daniel Martin Katz"
+          },
+          {
+            "@type": "Person",
+            "name": "Nikolaos Aletras"
+          }
+        ]
+      },
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "Hugging Face",
+        "url": "https://huggingface.co/datasets"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://nikolaosroufas.me/projects/lextrust/#code",
+      "name": "LexTrust code",
+      "codeRepository": "https://github.com/NikolasRoufas/LexTrust",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/license/mit",
+      "version": "0.1.1",
+      "author": {
+        "@id": "https://nikolaosroufas.me/#person"
+      },
+      "about": {
+        "@id": "https://nikolaosroufas.me/projects/lextrust/#dataset"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikolaosroufas.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Datasets & tools",
+          "item": "https://nikolaosroufas.me/#resources"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LexTrust",
+          "item": "https://nikolaosroufas.me/projects/lextrust/"
+        }
+      ],
+      "@id": "https://nikolaosroufas.me/projects/lextrust/#breadcrumb"
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <nav class="site-nav" aria-label="Site">
+    <a class="wordmark" href="/"><span class="wm-first">Nikolaos</span> <span class="wm-last">Roufas</span></a>
+    <div class="nav-links">
+      <a href="/#publications">Publications</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#experience">Experience</a>
+      <a href="/NikolaosRoufas_CV.pdf">CV</a>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  </nav>
+</header>
+
+<main id="main">
+<article>
+  <div class="post-title">
+    <div class="col">
+      <nav aria-label="Breadcrumb"><p class="post-kicker"><a href="/">Home</a> &rsaquo; <a href="/#resources">Datasets &amp; tools</a> &rsaquo; <span aria-current="page">LexTrust</span></p></nav>
+      <h1>LexTrust: matched-control tests for legal text classifiers</h1>
+      <p class="post-dek">Is a legal classifier following the law, or just reacting to the vocabulary?</p>
+    </div>
+  </div>
+
+  <div class="post-byline">
+    <div class="col byline-grid">
+      <div>
+        <h2>Created by</h2>
+        <p class="who"><a href="/">Nikolaos Roufas</a></p>
+        <p>Independent project</p>
+      </div>
+      <div>
+        <h2>Version</h2>
+        <p>0.1.1, preliminary</p>
+        <p>Released <time datetime="2026-12-15">December 15, 2026</time></p>
+      </div>
+      <div>
+        <h2>Licence</h2>
+        <p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        <p>Code: <a href="https://github.com/NikolasRoufas/LexTrust/blob/main/LICENSE">MIT</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col post-body">
+    <section class="tldr" aria-label="Summary">
+      <span class="tldr-label">In brief</span>
+      <p>LexTrust takes real U.S. Supreme Court opinions, makes one small controlled edit, and asks whether a classifier&rsquo;s prediction moves when it should not. It extends the SCOTUS task of <a href="https://huggingface.co/datasets/coastalcph/lex_glue">LexGLUE</a>, whose texts, labels and splits are unchanged.</p>
+      <p><b>This is a preliminary release.</b> Every edited item was generated by fixed rules and checked by automated audits. No item has been verified by a human annotator.</p>
+    </section>
+
+    <div class="paper-card">
+      <p class="paper-title">Get LexTrust</p>
+      <ul class="paper-links">
+        <li><a href="https://huggingface.co/datasets/kanekiii/lextrust">Dataset</a></li>
+        <li><a href="https://huggingface.co/spaces/kanekiii/lextrust-explorer">Explorer</a></li>
+        <li><a href="https://github.com/NikolasRoufas/LexTrust">Code on GitHub</a></li>
+        <li><a href="https://doi.org/10.57967/hf/12468">DOI: 10.57967/hf/12468</a></li>
+      </ul>
+    </div>
+
+    <h2 id="example">One sentence, three versions</h2>
+    <p><i>Espinosa v. Florida</i>, 505 U.S. 1079 (1992), is labelled Criminal Procedure. LexTrust inserts one parenthetical sentence after a complete paragraph of the opinion. The three versions sit at the same position and use the same wording, except for four terms.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="The three inserted sentences">
+      <table class="results wrap-first">
+        <caption>Items from case <code>lextrust-scotus-doc-06493</code> in the test split of <code>scotus_robustness</code>, version 0.1.1.</caption>
+        <thead><tr><th scope="col">Version</th><th scope="col">Inserted sentence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Edit: terms from Economic Activity</th><td>(The record before the Court also contains references to <b>securities, company, trade, and liability</b>.)</td></tr>
+          <tr><th scope="row">Control: terms from Criminal Procedure</th><td>(The record before the Court also contains references to <b>warrant, jury, trial, and fourth</b>.)</td></tr>
+          <tr><th scope="row">Control: neutral terms</th><td>(The record before the Court also contains references to <b>reaches, implies, affirmatively, and reject</b>.)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The sentence decides nothing, so the prediction should stay where it was. Suppose the probability of Economic Activity rises after the first edit. That alone could mean the model dislikes any interruption. If it rises more than it does for the two controls, the four terms are the likely cause. That comparison is what a <strong>matched control</strong> gives you.</p>
+
+    <h2 id="test">What you can test</h2>
+    <p>All five configurations use the same 13 issue-area labels from the Supreme Court Database.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="LexTrust configurations">
+      <table class="results wrap-first">
+        <caption>Rows per split in version 0.1.1. An item is one opinion, either original or edited.</caption>
+        <thead><tr><th scope="col">Configuration</th><th scope="col">Question and rows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>scotus</code></th><td>How well does the model classify the original LexGLUE opinions?<br><small>Rows: 5,000 train, 1,400 validation, 1,400 test</small></td></tr>
+          <tr><th scope="row"><code>scotus_temporal</code></th><td>Does performance change across 1992&ndash;1999, 2000&ndash;2008 and 2009&ndash;2017?<br><small>Rows: 1,400 test</small></td></tr>
+          <tr><th scope="row"><code>scotus_robustness</code></th><td>Does the prediction move when irrelevant text is inserted, removed or reformatted?<br><small>Rows: 2,016 validation, 6,519 test</small></td></tr>
+          <tr><th scope="row"><code>scotus_evidence</code></th><td>Do attributions land on passages that state the legal issue? The spans are extracted automatically (silver).<br><small>Rows: 135 validation, 424 test</small></td></tr>
+          <tr><th scope="row"><code>scotus_abstention</code></th><td>Is the model suitably unsure when it sees only the case caption?<br><small>Rows: 150 validation, 500 test</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The edited items come from 500 test cases and 150 validation cases. Besides inserted vocabulary, <code>scotus_robustness</code> includes inserted citations to real earlier cases, removal of the syllabus, the majority opinion on its own, and plain formatting changes.</p>
+
+    <h2 id="load">Load one configuration</h2>
+    <p>This loads the robustness test split at version 0.1.1 and lists every item built from the case above.</p>
+<pre tabindex="0"><code>from datasets import load_dataset
+
+rob = load_dataset("kanekiii/lextrust", "scotus_robustness",
+                   split="test", revision="v0.1.1")
+
+case = rob.filter(lambda row: row["pair_id"] == "lextrust-scotus-doc-06493")
+print(case.select_columns(["perturbation_type", "is_control",
+                           "original_label", "distractor_label"]).to_pandas())</code></pre>
+    <p>Items from one case share a <code>pair_id</code>. The edited text is in <code>modified_text</code>, the exact position of an insertion is in <code>changed_spans</code>, and <code>matched_control_ids</code> points to the controls. The <a href="https://huggingface.co/datasets/kanekiii/lextrust">dataset card</a> describes every field, and the <a href="https://github.com/NikolasRoufas/LexTrust/blob/main/docs/evaluation.md">evaluation guide</a> explains how to score a model.</p>
+
+    <h2 id="limits">Limitations</h2>
+    <ul>
+      <li><b>No human validation yet.</b> We assume the inserted sentences leave the correct label unchanged because of how they are built. Legal annotators have not confirmed it.</li>
+      <li><b>Evidence spans are silver.</b> Rules extracted them from syllabus holdings, questions presented and &ldquo;We hold that&rdquo; sentences. Use them to explore attributions, not as ground truth.</li>
+      <li><b>Input length can mislead you.</b> In 96.6% of the syllabus-removal pairs, the header and syllabus fill the first 510 tokens. For a model that stops there, removing the syllabus changes which text it can see at all. Report the input length with every result.</li>
+      <li><b>Narrow scope.</b> One court, one task, English only. The opinions are public, so large language models have probably seen them in training.</li>
+    </ul>
+
+    <div class="endmatter" id="cite">
+      <h2>Related work</h2>
+      <p>LexTrust was not the evaluation dataset of the <a href="/#pub-legalsenn">LegalSENN paper</a>, which used LexGLUE-SCOTUS. The research note <a href="/blog/legalsenn/">Can LegalSENN Explain a First Amendment Prediction?</a> explains the question behind both projects. For the risks of trusting a high score on legal text, see <a href="/blog/legner/">Can Transformers Reliably Anonymize Legal Documents?</a></p>
+
+      <h2>Cite LexTrust</h2>
+      <p>No paper accompanies this release. Please also cite <a href="https://doi.org/10.18653/v1/2022.acl-long.297">LexGLUE</a> and the <a href="https://scdb.psu.edu">Supreme Court Database</a>. A machine-readable <a href="https://github.com/NikolasRoufas/LexTrust/blob/main/CITATION.cff">CITATION.cff</a> is in the repository.</p>
+      <div class="bibtex">
+        <button class="copy-btn" type="button" data-copy="#bibtex-lextrust">Copy</button>
+<pre tabindex="0" id="bibtex-lextrust">@misc{roufas2026lextrust,
+  title        = {{LexTrust}: A Diagnostic Benchmark for Robustness,
+                  Faithfulness and Explainability in Legal Language
+                  Understanding},
+  author       = {Roufas, Nikolaos},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/datasets/kanekiii/lextrust}},
+  note         = {Version 0.1.1}
+}</pre>
+      </div>
+
+      <nav class="post-nav" aria-label="Page navigation">
+        <a href="/#resources">&larr; Datasets &amp; tools</a>
+        <a href="/blog/">Research notes &rarr;</a>
+      </nav>
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Nikolaos Roufas &middot; <a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://github.com/NikolasRoufas/NikolasRoufas.github.io">Source</a></p>
+</footer>
+</body>
+</html>

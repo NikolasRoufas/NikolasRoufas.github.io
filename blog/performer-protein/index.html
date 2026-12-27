@@ -39,9 +39,6 @@
 <meta name="twitter:image" content="https://nikolaosroufas.me/assets/blog/performer-protein/performer-og.png">
 <meta name="twitter:image:alt" content="Distance maps for one test protein.">
 
-<meta name="citation_title" content="Efficient Protein Folding with Transformer Models Using the Performer Architecture">
-<meta name="citation_doi" content="10.1007/978-3-032-18162-6_20">
-
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,34 +64,110 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "@id": "https://nikolaosroufas.me/blog/performer-protein/#post",
-  "mainEntityOfPage": "https://nikolaosroufas.me/blog/performer-protein/",
-  "headline": "Can We Make Protein-Structure Prediction More Efficient with Linear Attention?",
-  "description": "Linear attention for long protein sequences, PSSM evolutionary features, and what the figures of a Performer-based distance and angle predictor show about what it learned.",
-  "image": "https://nikolaosroufas.me/assets/blog/performer-protein/performer-og.png",
-  "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
-  "inLanguage": "en",
-  "wordCount": 2223,
-  "keywords": ["Efficient Transformers", "Performer", "Linear attention", "Protein structure", "PSSM"],
-  "author": { "@type": "Person", "@id": "https://nikolaosroufas.me/#person", "name": "Nikolaos Roufas", "url": "https://nikolaosroufas.me/" },
-  "publisher": { "@id": "https://nikolaosroufas.me/#person" },
-  "isPartOf": { "@type": "Blog", "@id": "https://nikolaosroufas.me/blog/#blog", "name": "Research notes", "url": "https://nikolaosroufas.me/blog/" },
-  "isBasedOn": {
-    "@type": "ScholarlyArticle",
-    "headline": "Efficient Protein Folding with Transformer Models Using the Performer Architecture",
-    "sameAs": "https://doi.org/10.1007/978-3-032-18162-6_20",
-    "datePublished": "2026-04-01",
-    "isPartOf": { "@type": "Book", "name": "Advances in Information and Communication Technology (ICTA 2025), Lecture Notes in Networks and Systems, vol. 1833" },
-    "author": [
-      { "@type": "Person", "name": "Nikolaos Roufas", "@id": "https://nikolaosroufas.me/#person" },
-      { "@type": "Person", "name": "Ioannis Karamitsos" },
-      { "@type": "Person", "name": "Khalil Al-Hussaeni" },
-      { "@type": "Person", "name": "Vassilis C. Gerogiannis" },
-      { "@type": "Person", "name": "Andreas Kanavos" }
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://nikolaosroufas.me/blog/performer-protein/#post",
+      "mainEntityOfPage": "https://nikolaosroufas.me/blog/performer-protein/",
+      "headline": "Can We Make Protein-Structure Prediction More Efficient with Linear Attention?",
+      "description": "Linear attention for long protein sequences, PSSM evolutionary features, and what the figures of a Performer-based distance and angle predictor show about what it learned.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://nikolaosroufas.me/assets/blog/performer-protein/performer-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-11-05",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "wordCount": 2223,
+      "keywords": [
+        "Efficient Transformers",
+        "Performer",
+        "Linear attention",
+        "Protein structure",
+        "PSSM"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikolaosroufas.me/#person",
+        "name": "Nikolaos Roufas",
+        "url": "https://nikolaosroufas.me/"
+      },
+      "publisher": {
+        "@id": "https://nikolaosroufas.me/#person"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://nikolaosroufas.me/blog/#blog",
+        "name": "Research notes",
+        "url": "https://nikolaosroufas.me/blog/"
+      },
+      "isBasedOn": {
+        "@type": "ScholarlyArticle",
+        "@id": "https://nikolaosroufas.me/#pub-protein",
+        "headline": "Efficient Protein Folding with Transformer Models Using the Performer Architecture",
+        "url": "https://doi.org/10.1007/978-3-032-18162-6_20",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.1007/978-3-032-18162-6_20"
+        },
+        "datePublished": "2026-04-01",
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Advances in Information and Communication Technology (ICTA 2025), Lecture Notes in Networks and Systems, vol. 1833"
+        },
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Nikolaos Roufas",
+            "@id": "https://nikolaosroufas.me/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Ioannis Karamitsos"
+          },
+          {
+            "@type": "Person",
+            "name": "Khalil Al-Hussaeni"
+          },
+          {
+            "@type": "Person",
+            "name": "Vassilis C. Gerogiannis"
+          },
+          {
+            "@type": "Person",
+            "name": "Andreas Kanavos"
+          }
+        ]
+      },
+      "url": "https://nikolaosroufas.me/blog/performer-protein/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikolaosroufas.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://nikolaosroufas.me/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can We Make Protein-Structure Prediction More Efficient with Linear Attention?",
+          "item": "https://nikolaosroufas.me/blog/performer-protein/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -110,17 +183,17 @@
       <a href="/#experience">Experience</a>
       <a href="/NikolaosRoufas_CV.pdf">CV</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Dark mode</button>
+    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
   </nav>
 </header>
 
 <main id="main">
-<article itemscope itemtype="https://schema.org/BlogPosting">
+<article>
 
   <div class="post-title">
     <div class="col">
-      <p class="post-kicker"><a href="/blog/">Research notes</a> &middot; Efficient transformers</p>
-      <h1 itemprop="headline">Can We Make Protein-Structure Prediction More Efficient with Linear Attention?</h1>
+      <nav aria-label="Breadcrumb"><p class="post-kicker"><a href="/">Home</a> &rsaquo; <a href="/blog/">Research notes</a> &middot; Efficient transformers</p></nav>
+      <h1>Can We Make Protein-Structure Prediction More Efficient with Linear Attention?</h1>
       <p class="post-dek">Attention costs grow with the square of sequence length, and proteins can be long. We built a Performer that reads evolutionary profiles and predicts distances and angles. This is what the idea offers, and what our experiment&rsquo;s own figures show it did and did not learn.</p>
     </div>
   </div>
@@ -129,7 +202,7 @@
     <div class="col byline-grid">
       <div>
         <h2>Written by</h2>
-        <p class="who" itemprop="author">Nikolaos Roufas</p>
+        <p class="who"><a href="/">Nikolaos Roufas</a></p>
         <p>Ionian University</p>
       </div>
       <div>
@@ -139,13 +212,13 @@
       </div>
       <div>
         <h2>Published</h2>
-        <p><time datetime="2026-11-05" itemprop="datePublished">November 5, 2026</time></p>
+        <p><time datetime="2026-11-05">November 5, 2026</time></p>
         <p>10 min read</p>
       </div>
     </div>
   </div>
 
-  <div class="col post-body" itemprop="articleBody">
+  <div class="col post-body">
 
     <section class="tldr" aria-label="TL;DR">
       <span class="tldr-label">TL;DR</span>
@@ -413,11 +486,13 @@
         <ul class="paper-links">
           <li><a href="https://link.springer.com/chapter/10.1007/978-3-032-18162-6_20">Springer</a></li>
           <li><a href="https://doi.org/10.1007/978-3-032-18162-6_20">DOI: 10.1007/978-3-032-18162-6_20</a></li>
+          <li><a href="https://huggingface.co/spaces/kanekiii/performer-favor">FAVOR+ explainer</a></li>
         </ul>
       </div>
 
       <h2>Code and data</h2>
       <p>No public code repository accompanies the paper. ProteinNet is publicly available <a class="cite" href="#ref-3">[3]</a>.</p>
+      <p>To see how FAVOR+ approximates softmax attention, try the <a href="https://huggingface.co/spaces/kanekiii/performer-favor">interactive explainer</a>. It is an educational reconstruction written from the paper&rsquo;s text. It contains no original trained weights and does not reproduce the paper&rsquo;s results.</p>
 
       <h2>Credits</h2>
       <p>The paper is joint work with Ioannis Karamitsos (Rochester Institute of Technology, Dubai), Khalil Al-Hussaeni (Rochester Institute of Technology, Dubai), Vassilis C. Gerogiannis (University of Thessaly) and Andreas Kanavos (Ionian University, corresponding author). This post is my own account. The reading of the figures in Questions 2&ndash;4 and the efficiency discussion are mine.</p>
@@ -425,7 +500,7 @@
       <h2>Cite the paper</h2>
       <div class="bibtex">
         <button class="copy-btn" type="button" data-copy="#bibtex-perf">Copy</button>
-<pre id="bibtex-perf">@inproceedings{roufas2026performer,
+<pre tabindex="0" id="bibtex-perf">@inproceedings{roufas2026performer,
   title     = {Efficient Protein Folding with Transformer Models
                Using the Performer Architecture},
   author    = {Roufas, Nikolaos and Karamitsos, Ioannis and

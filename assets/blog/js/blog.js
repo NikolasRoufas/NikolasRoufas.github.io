@@ -16,7 +16,6 @@
     if (!btn) return;
     var isDark = current() === "dark";
     btn.textContent = isDark ? "Light mode" : "Dark mode";
-    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
   }
   if (btn) {
     updateLabel();
@@ -45,16 +44,21 @@
         b.textContent = "Copied";
         setTimeout(function () { b.textContent = old; }, 1600);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      } else {
+      /* Used when the Clipboard API is missing or denied. If this also fails, the text stays selected. */
+      var fallback = function () {
         var r = document.createRange();
         r.selectNodeContents(target);
         var s = window.getSelection();
         s.removeAllRanges();
         s.addRange(r);
-        try { document.execCommand("copy"); done(); } catch (e) {}
-        s.removeAllRanges();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        if (ok) { s.removeAllRanges(); done(); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
       }
     });
   });
